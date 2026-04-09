@@ -1,0 +1,28 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  id-token: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          use_oauth: true
+          allowed_tools: "Read,Glob,Grep,WebFetch,WebSearch"
+          custom_instructions: |
+            Review this PR for:
+            - Correctness of MCP tool implementations
+            - Proper error handling via safeTool pattern
+            - Input validation via Zod schemas
+            - Consistent auth handling for both Formstack and SF APIs
+            - DOCX processing edge cases
