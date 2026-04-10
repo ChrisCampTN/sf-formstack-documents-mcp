@@ -6,11 +6,7 @@
 
 ## Design Spec & Implementation Plan
 
-Design spec and implementation plan live in the **WPL-Salesforce** repo (private, internal docs):
-- **Design:** `WPL-Salesforce/docs/design/2026-04-09-sf-formstack-documents-mcp-design.md`
-- **Implementation plan:** `WPL-Salesforce/docs/design/` (created during planning phase)
-
-These are the authoritative sources for architecture decisions, tool inventory, workflows, and phased delivery plan.
+Design spec and implementation plan are maintained separately from this repo. See the project's internal documentation for architecture decisions, tool inventory, workflows, and phased delivery plan.
 
 ## Architecture
 
@@ -91,5 +87,4 @@ npm run lint           # Type check without emit
 
 ## Related Projects
 
-- **WPL-Salesforce** — The Salesforce org this server primarily serves. Design spec originated there.
 - **sf-data-cloud-mcp** — Sibling MCP server for Salesforce Data Cloud. This project follows its architecture patterns.
