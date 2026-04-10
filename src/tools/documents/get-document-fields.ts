@@ -7,9 +7,7 @@ export const getDocumentFieldsInputSchema = z.object({
   document_id: z.number().describe("Formstack document ID")
 });
 
-export type GetDocumentFieldsInput = z.infer<
-  typeof getDocumentFieldsInputSchema
->;
+export type GetDocumentFieldsInput = z.infer<typeof getDocumentFieldsInputSchema>;
 
 export async function getDocumentFieldsTool(
   input: GetDocumentFieldsInput,

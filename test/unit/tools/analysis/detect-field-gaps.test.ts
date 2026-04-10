@@ -3,12 +3,7 @@ import { detectFieldGaps } from "../../../../src/tools/analysis/detect-field-gap
 
 describe("detectFieldGaps", () => {
   it("finds merge fields with no SF mapping", () => {
-    const mergeFields = [
-      "BorrowerName",
-      "LoanAmount",
-      "ClosingDate",
-      "NewField"
-    ];
+    const mergeFields = ["BorrowerName", "LoanAmount", "ClosingDate", "NewField"];
     const mappedFields = ["BorrowerName", "LoanAmount"];
 
     const result = detectFieldGaps(mergeFields, mappedFields);

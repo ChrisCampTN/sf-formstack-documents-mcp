@@ -13,7 +13,7 @@ Design spec and implementation plan are maintained separately from this repo. Se
 - **Runtime:** Node.js 18+, TypeScript, ESM
 - **MCP framework:** `@modelcontextprotocol/sdk` with `StdioServerTransport`
 - **Validation:** `zod` for tool input schemas
-- **DOCX processing:** `pizzip` + `docxtemplater` for placeholder parsing and merge syntax generation
+- **DOCX processing:** `pizzip` for ZIP handling and XML-level placeholder parsing
 - **HTTP:** Node built-in `fetch` (no axios/node-fetch)
 - **SF Auth:** `sf org display` via child process for org tokens — reuses existing SF CLI sessions
 - **Formstack Auth:** HTTP Basic via `FORMSTACK_DOCS_API_KEY` and `FORMSTACK_DOCS_API_SECRET` env vars
@@ -46,7 +46,7 @@ Every SF tool takes `target_org` as a required parameter. Org access controlled 
 - Source templates use `<<example output>>` placeholder convention (not merge variable names)
 - Parser extracts from all document parts: body, headers, footers, text boxes, table cells
 - Context-aware: captures surrounding text, section headings, and table context for each placeholder
-- Handles Word's XML run-splitting via `docxtemplater`
+- **Known limitation:** Word's XML run-splitting is not yet handled. Placeholders split across multiple `<w:r>` elements (common when Word re-saves) will be missed silently. Templates should be authored cleanly or pre-processed to merge runs before parsing.
 - Tables without `<<each>>` markers flagged as `table_fixed` — conversation determines fixed vs. repeating
 - Production DOCX written to new file path — never overwrites source template
 

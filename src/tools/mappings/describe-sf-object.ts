@@ -7,6 +7,7 @@ export const describeSfObjectInputSchema = z.object({
   target_org: z.string().describe("Salesforce org alias or username"),
   object_name: z
     .string()
+    .regex(/^[A-Za-z]\w{0,39}$/, "Must be a valid Salesforce object API name")
     .describe("Salesforce object API name (e.g., Opportunity)")
 });
 

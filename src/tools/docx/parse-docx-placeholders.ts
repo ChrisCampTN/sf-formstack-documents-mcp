@@ -3,12 +3,13 @@ import PizZip from "pizzip";
 import fs from "fs";
 
 export const parseDocxPlaceholdersInputSchema = z.object({
-  file_path: z.string().describe("Absolute path to the DOCX file")
+  file_path: z
+    .string()
+    .regex(/\.docx$/i, "File must have a .docx extension")
+    .describe("Absolute path to the DOCX file")
 });
 
-export type ParseDocxPlaceholdersInput = z.infer<
-  typeof parseDocxPlaceholdersInputSchema
->;
+export type ParseDocxPlaceholdersInput = z.infer<typeof parseDocxPlaceholdersInputSchema>;
 
 export interface PlaceholderResult {
   placeholder: string;
@@ -69,9 +70,7 @@ function extractPlaceholdersFromXml(
 
     const start = Math.max(0, matchIndex - 100);
     const end = Math.min(fullText.length, matchIndex + match[0].length + 100);
-    const surroundingText = fullText
-      .slice(start, end)
-      .replace(/<<[^>]+>>/g, placeholder);
+    const surroundingText = fullText.slice(start, end).replace(/<<[^>]+>>/g, placeholder);
 
     const isInTable = isPlaceholderInTable(xml, placeholder);
     const isInRepeatingBlock = isInsideEachBlock(fullText, matchIndex);
@@ -105,19 +104,13 @@ function extractPlaceholdersFromXml(
 }
 
 function escapeForXmlSearch(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function isPlaceholderInTable(xml: string, placeholder: string): boolean {
   const xmlEscaped = escapeForXmlSearch(placeholder);
   const escapedPlaceholder = xmlEscaped.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const cellRegex = new RegExp(
-    `<w:tc[\\s\\S]*?${escapedPlaceholder}[\\s\\S]*?<\\/w:tc>`,
-    "i"
-  );
+  const cellRegex = new RegExp(`<w:tc[\\s\\S]*?${escapedPlaceholder}[\\s\\S]*?<\\/w:tc>`, "i");
   return cellRegex.test(xml);
 }
 
@@ -137,7 +130,12 @@ function extractNearestHeading(fullText: string, textPosition: number): string |
 }
 
 export function parsePlaceholders(docxBuffer: Buffer): PlaceholderResult[] {
-  const zip = new PizZip(docxBuffer);
+  let zip: PizZip;
+  try {
+    zip = new PizZip(docxBuffer);
+  } catch {
+    throw new Error("Failed to parse DOCX file. Ensure the file is a valid .docx document.");
+  }
   const allResults: PlaceholderResult[] = [];
 
   const bodyXml = zip.file("word/document.xml")?.asText();
@@ -145,9 +143,7 @@ export function parsePlaceholders(docxBuffer: Buffer): PlaceholderResult[] {
     allResults.push(...extractPlaceholdersFromXml(bodyXml, "body"));
   }
 
-  const headerFiles = Object.keys(zip.files).filter((name) =>
-    name.match(/^word\/header\d+\.xml$/)
-  );
+  const headerFiles = Object.keys(zip.files).filter((name) => name.match(/^word\/header\d+\.xml$/));
   for (const headerFile of headerFiles) {
     const headerXml = zip.file(headerFile)?.asText();
     if (headerXml) {
@@ -155,9 +151,7 @@ export function parsePlaceholders(docxBuffer: Buffer): PlaceholderResult[] {
     }
   }
 
-  const footerFiles = Object.keys(zip.files).filter((name) =>
-    name.match(/^word\/footer\d+\.xml$/)
-  );
+  const footerFiles = Object.keys(zip.files).filter((name) => name.match(/^word\/footer\d+\.xml$/));
   for (const footerFile of footerFiles) {
     const footerXml = zip.file(footerFile)?.asText();
     if (footerXml) {
@@ -184,6 +178,11 @@ export function parsePlaceholders(docxBuffer: Buffer): PlaceholderResult[] {
 export async function parseDocxPlaceholdersTool(
   input: ParseDocxPlaceholdersInput
 ): Promise<PlaceholderResult[]> {
-  const buffer = fs.readFileSync(input.file_path);
+  let buffer: Buffer;
+  try {
+    buffer = fs.readFileSync(input.file_path);
+  } catch {
+    throw new Error(`File not found: ${input.file_path}`);
+  }
   return parsePlaceholders(buffer);
 }

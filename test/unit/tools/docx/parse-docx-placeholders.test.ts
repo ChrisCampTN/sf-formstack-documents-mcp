@@ -5,11 +5,7 @@ import {
 } from "../../../../src/tools/docx/parse-docx-placeholders.js";
 import PizZip from "pizzip";
 
-function createTestDocx(
-  bodyXml: string,
-  headerXml?: string,
-  footerXml?: string
-): Buffer {
+function createTestDocx(bodyXml: string, headerXml?: string, footerXml?: string): Buffer {
   const zip = new PizZip();
 
   zip.file(
@@ -69,10 +65,7 @@ function createTestDocx(
 }
 
 function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function p(text: string): string {
@@ -163,9 +156,7 @@ describe("parsePlaceholders", () => {
     const docx = createTestDocx(tableXml);
     const result = parsePlaceholders(docx);
 
-    const eachMarker = result.find(
-      (r) => r.placeholder === "each:Draw Requests"
-    );
+    const eachMarker = result.find((r) => r.placeholder === "each:Draw Requests");
     const innerField = result.find((r) => r.placeholder === "$25,000.00");
 
     expect(eachMarker?.contextType).toBe("table_repeating");

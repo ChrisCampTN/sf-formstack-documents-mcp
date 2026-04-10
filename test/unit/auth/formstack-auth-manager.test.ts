@@ -20,8 +20,7 @@ describe("FormstackAuthManager", () => {
   it("returns Authorization header for Basic auth", () => {
     const auth = new FormstackAuthManager("mykey", "mysecret");
     const header = auth.getAuthHeader();
-    const expected =
-      "Basic " + Buffer.from("mykey:mysecret").toString("base64");
+    const expected = "Basic " + Buffer.from("mykey:mysecret").toString("base64");
     expect(header).toBe(expected);
   });
 
@@ -30,8 +29,7 @@ describe("FormstackAuthManager", () => {
     process.env.FORMSTACK_DOCS_API_SECRET = "envsecret";
     const auth = FormstackAuthManager.fromEnv();
     const header = auth!.getAuthHeader();
-    const expected =
-      "Basic " + Buffer.from("envkey:envsecret").toString("base64");
+    const expected = "Basic " + Buffer.from("envkey:envsecret").toString("base64");
     expect(header).toBe(expected);
   });
 

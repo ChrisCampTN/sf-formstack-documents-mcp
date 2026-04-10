@@ -13,8 +13,7 @@ export async function getRouteTool(
   fsAuth: FormstackAuthManager,
   http: HttpClient
 ): Promise<Record<string, unknown>> {
-  return http.get<Record<string, unknown>>(
-    `${fsAuth.baseUrl}/routes/${input.route_id}`,
-    { Authorization: fsAuth.getAuthHeader() }
-  );
+  return http.get<Record<string, unknown>>(`${fsAuth.baseUrl}/routes/${input.route_id}`, {
+    Authorization: fsAuth.getAuthHeader()
+  });
 }

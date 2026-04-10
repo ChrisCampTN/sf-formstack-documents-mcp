@@ -12,11 +12,7 @@ describe("listDocumentsTool", () => {
       get: vi.fn().mockResolvedValue(fixture)
     };
 
-    const result = await listDocumentsTool(
-      {},
-      mockFormstackAuth as any,
-      mockHttp as any
-    );
+    const result = await listDocumentsTool({}, mockFormstackAuth as any, mockHttp as any);
 
     expect(result).toHaveLength(2);
     expect(result[0].name).toBe("Promissory Note");
@@ -35,11 +31,7 @@ describe("listDocumentsTool", () => {
       get: vi.fn().mockResolvedValue([fixture[0]])
     };
 
-    await listDocumentsTool(
-      { search: "Promissory" },
-      mockFormstackAuth as any,
-      mockHttp as any
-    );
+    await listDocumentsTool({ search: "Promissory" }, mockFormstackAuth as any, mockHttp as any);
 
     expect(mockHttp.get).toHaveBeenCalledWith(
       "https://www.webmerge.me/api/documents?search=Promissory",

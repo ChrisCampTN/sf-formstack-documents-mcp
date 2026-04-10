@@ -39,10 +39,7 @@ export function suggestFieldMappings(
   }>
 ): FieldMappingSuggestion[] {
   const existingMap = new Map(
-    existingMappings.map((m) => [
-      m.webm__Webmerge_Field_Name__c,
-      m.webm__Salesforce_Field_Name__c
-    ])
+    existingMappings.map((m) => [m.webm__Webmerge_Field_Name__c, m.webm__Salesforce_Field_Name__c])
   );
 
   return mergeFields.map((mergeField) => {

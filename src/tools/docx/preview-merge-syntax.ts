@@ -5,17 +5,12 @@ export const previewMergeSyntaxInputSchema = z.object({
     z.object({
       placeholder: z.string().describe("The example text from <<placeholder>>"),
       mergeFieldName: z.string().describe("The Formstack merge variable name"),
-      format: z
-        .string()
-        .optional()
-        .describe('PHP format string (e.g., date:"m/d/Y")')
+      format: z.string().optional().describe('PHP format string (e.g., date:"m/d/Y")')
     })
   )
 });
 
-export type PreviewMergeSyntaxInput = z.infer<
-  typeof previewMergeSyntaxInputSchema
->;
+export type PreviewMergeSyntaxInput = z.infer<typeof previewMergeSyntaxInputSchema>;
 
 export interface MergeSyntaxPreview {
   original: string;
@@ -32,9 +27,7 @@ export function previewMergeSyntax(
   }>
 ): MergeSyntaxPreview[] {
   return replacements.map((r) => {
-    const mergeSyntax = r.format
-      ? `{$${r.mergeFieldName}|${r.format}}`
-      : `{$${r.mergeFieldName}}`;
+    const mergeSyntax = r.format ? `{$${r.mergeFieldName}|${r.format}}` : `{$${r.mergeFieldName}}`;
 
     return {
       original: `<<${r.placeholder}>>`,

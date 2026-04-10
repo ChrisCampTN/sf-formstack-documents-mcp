@@ -11,8 +11,7 @@ const ERROR_PATTERNS: ErrorPattern[] = [
   },
   {
     pattern: /INVALID_SESSION_ID/i,
-    translate: () =>
-      "Salesforce session expired. Run: sf org login web --alias <your-org>"
+    translate: () => "Salesforce session expired. Run: sf org login web --alias <your-org>"
   },
   {
     pattern: /INVALID_TYPE.*webm__/i,

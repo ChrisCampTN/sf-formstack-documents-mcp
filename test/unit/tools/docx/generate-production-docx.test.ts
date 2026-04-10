@@ -3,10 +3,7 @@ import { generateProductionDocx } from "../../../../src/tools/docx/generate-prod
 import PizZip from "pizzip";
 
 function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function createTestDocx(bodyText: string): Buffer {
@@ -44,9 +41,7 @@ function createTestDocx(bodyText: string): Buffer {
 
 describe("generateProductionDocx", () => {
   it("replaces placeholders with merge syntax", () => {
-    const source = createTestDocx(
-      "Borrower: <<John A. Smith>>. Amount: <<$150,000.00>>."
-    );
+    const source = createTestDocx("Borrower: <<John A. Smith>>. Amount: <<$150,000.00>>.");
 
     const result = generateProductionDocx(source, [
       { placeholder: "John A. Smith", mergeFieldName: "BorrowerFullName" },
@@ -68,9 +63,7 @@ describe("generateProductionDocx", () => {
   });
 
   it("handles each/endeach markers", () => {
-    const source = createTestDocx(
-      "<<each:Draw Requests>> <<$25,000.00>> <<endeach>>"
-    );
+    const source = createTestDocx("<<each:Draw Requests>> <<$25,000.00>> <<endeach>>");
 
     const result = generateProductionDocx(source, [
       {

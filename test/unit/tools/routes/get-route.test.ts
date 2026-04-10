@@ -10,11 +10,7 @@ describe("getRouteTool", () => {
     };
     const mockHttp = { get: vi.fn().mockResolvedValue(fixture) };
 
-    const result = await getRouteTool(
-      { route_id: 789 },
-      mockFsAuth as any,
-      mockHttp as any
-    );
+    const result = await getRouteTool({ route_id: 789 }, mockFsAuth as any, mockHttp as any);
 
     expect(result.name).toBe("Closing Documents");
     expect((result.rules as any[]).length).toBe(2);

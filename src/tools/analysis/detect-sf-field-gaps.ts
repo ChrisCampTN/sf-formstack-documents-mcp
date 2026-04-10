@@ -11,9 +11,7 @@ export const detectSfFieldGapsInputSchema = z.object({
       suggestedSfLabel: z.string().nullable()
     })
   ),
-  existing_sf_field_names: z
-    .array(z.string())
-    .describe("Field names from describe_sf_object"),
+  existing_sf_field_names: z.array(z.string()).describe("Field names from describe_sf_object"),
   format_hints: z
     .array(
       z.object({
@@ -52,18 +50,13 @@ export function detectSfFieldGaps(
   formatHints?: Array<{ mergeField: string; formatHint: string }>
 ): SfFieldGapResult {
   const existingSet = new Set(existingSfFieldNames);
-  const hintMap = new Map(
-    (formatHints ?? []).map((h) => [h.mergeField, h.formatHint])
-  );
+  const hintMap = new Map((formatHints ?? []).map((h) => [h.mergeField, h.formatHint]));
 
   const exists: SfFieldGapEntry[] = [];
   const needsCreation: SfFieldGapEntry[] = [];
 
   for (const suggestion of suggestions) {
-    if (
-      suggestion.suggestedSfField &&
-      existingSet.has(suggestion.suggestedSfField)
-    ) {
+    if (suggestion.suggestedSfField && existingSet.has(suggestion.suggestedSfField)) {
       exists.push({
         mergeField: suggestion.mergeField,
         suggestedSfField: suggestion.suggestedSfField,

@@ -14,8 +14,7 @@ export async function getDocumentTool(
   fsAuth: FormstackAuthManager,
   http: HttpClient
 ): Promise<FormstackDocument> {
-  return http.get<FormstackDocument>(
-    `${fsAuth.baseUrl}/documents/${input.document_id}`,
-    { Authorization: fsAuth.getAuthHeader() }
-  );
+  return http.get<FormstackDocument>(`${fsAuth.baseUrl}/documents/${input.document_id}`, {
+    Authorization: fsAuth.getAuthHeader()
+  });
 }

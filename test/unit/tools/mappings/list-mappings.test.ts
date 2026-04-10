@@ -37,11 +37,7 @@ describe("listMappingsTool", () => {
       get: vi.fn().mockResolvedValue({ totalSize: 0, done: true, records: [] })
     };
 
-    await listMappingsTool(
-      { target_org: "TestOrg" },
-      mockSfAuth as any,
-      mockHttp as any
-    );
+    await listMappingsTool({ target_org: "TestOrg" }, mockSfAuth as any, mockHttp as any);
 
     const calledUrl = mockHttp.get.mock.calls[0][0];
     expect(calledUrl).toContain("/services/data/v66.0/query/?q=");

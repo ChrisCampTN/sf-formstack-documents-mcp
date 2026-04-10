@@ -12,20 +12,15 @@ export const listFormstackFormatsInputSchema = z.object({
   category: z
     .string()
     .optional()
-    .describe(
-      "Filter by category name (Dates, Currency, Numbers, Text Transforms)"
-    )
+    .describe("Filter by category name (Dates, Currency, Numbers, Text Transforms)")
 });
 
-export type ListFormstackFormatsInput = z.infer<
-  typeof listFormstackFormatsInputSchema
->;
+export type ListFormstackFormatsInput = z.infer<typeof listFormstackFormatsInputSchema>;
 
 export function listFormstackFormatsTool(input?: ListFormstackFormatsInput) {
   if (input?.category) {
     const filtered = formstackFormats.categories.filter(
-      (c: { name: string }) =>
-        c.name.toLowerCase() === input.category!.toLowerCase()
+      (c: { name: string }) => c.name.toLowerCase() === input.category!.toLowerCase()
     );
     return { ...formstackFormats, categories: filtered };
   }

@@ -38,11 +38,7 @@ describe("compareRouteFieldsTool", () => {
 
     expect(result.shared).toContain("BorrowerName");
     expect(result.shared).toContain("LoanAmount");
-    expect(result.templateSpecific["Mortgage - GA"]).toContain(
-      "GASpecificField"
-    );
-    expect(result.templateSpecific["Mortgage - AL"]).toContain(
-      "ALSpecificField"
-    );
+    expect(result.templateSpecific["Mortgage - GA"]).toContain("GASpecificField");
+    expect(result.templateSpecific["Mortgage - AL"]).toContain("ALSpecificField");
   });
 });

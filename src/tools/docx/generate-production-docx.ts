@@ -1,10 +1,17 @@
 import { z } from "zod";
 import PizZip from "pizzip";
 import fs from "fs";
+import path from "path";
 
 export const generateProductionDocxInputSchema = z.object({
-  source_path: z.string().describe("Path to source DOCX with <<placeholders>>"),
-  output_path: z.string().describe("Path for the production DOCX output"),
+  source_path: z
+    .string()
+    .regex(/\.docx$/i, "Source file must have a .docx extension")
+    .describe("Path to source DOCX with <<placeholders>>"),
+  output_path: z
+    .string()
+    .regex(/\.docx$/i, "Output file must have a .docx extension")
+    .describe("Path for the production DOCX output"),
   replacements: z.array(
     z.object({
       placeholder: z.string(),
@@ -14,14 +21,16 @@ export const generateProductionDocxInputSchema = z.object({
   )
 });
 
-export type GenerateProductionDocxInput = z.infer<
-  typeof generateProductionDocxInputSchema
->;
+export type GenerateProductionDocxInput = z.infer<typeof generateProductionDocxInputSchema>;
 
 export interface GenerateResult {
   buffer: Buffer;
   replacementCount: number;
   partsModified: string[];
+}
+
+function escapeXml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export function generateProductionDocx(
@@ -32,16 +41,15 @@ export function generateProductionDocx(
     format?: string;
   }>
 ): GenerateResult {
-  const zip = new PizZip(sourceBuffer);
+  let zip: PizZip;
+  try {
+    zip = new PizZip(sourceBuffer);
+  } catch {
+    throw new Error("Failed to parse DOCX file. Ensure the file is a valid .docx document.");
+  }
+
   let totalReplacements = 0;
   const partsModified: string[] = [];
-
-  function escapeXml(text: string): string {
-    return text
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
 
   const replacementMap = new Map<string, string>();
   for (const r of replacements) {
@@ -53,7 +61,6 @@ export function generateProductionDocx(
           : r.format
             ? `{$${r.mergeFieldName}|${r.format}}`
             : `{$${r.mergeFieldName}}`;
-    // Search for XML-escaped version in the document XML
     const xmlEscapedOriginal = escapeXml(`<<${r.placeholder}>>`);
     replacementMap.set(xmlEscapedOriginal, mergeSyntax);
   }
@@ -88,14 +95,24 @@ export function generateProductionDocx(
   };
 }
 
-export async function generateProductionDocxTool(
-  input: GenerateProductionDocxInput
-): Promise<{
+export async function generateProductionDocxTool(input: GenerateProductionDocxInput): Promise<{
   replacementCount: number;
   partsModified: string[];
   outputPath: string;
 }> {
-  const sourceBuffer = fs.readFileSync(input.source_path);
+  if (path.resolve(input.source_path) === path.resolve(input.output_path)) {
+    throw new Error(
+      "output_path must differ from source_path — source templates must not be overwritten"
+    );
+  }
+
+  let sourceBuffer: Buffer;
+  try {
+    sourceBuffer = fs.readFileSync(input.source_path);
+  } catch {
+    throw new Error(`File not found: ${input.source_path}`);
+  }
+
   const result = generateProductionDocx(sourceBuffer, input.replacements);
   fs.writeFileSync(input.output_path, result.buffer);
   return {

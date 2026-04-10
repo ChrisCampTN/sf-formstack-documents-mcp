@@ -14,8 +14,7 @@ export async function getRouteFieldsTool(
   fsAuth: FormstackAuthManager,
   http: HttpClient
 ): Promise<FormstackDocumentField[]> {
-  return http.get<FormstackDocumentField[]>(
-    `${fsAuth.baseUrl}/routes/${input.route_id}/fields`,
-    { Authorization: fsAuth.getAuthHeader() }
-  );
+  return http.get<FormstackDocumentField[]>(`${fsAuth.baseUrl}/routes/${input.route_id}/fields`, {
+    Authorization: fsAuth.getAuthHeader()
+  });
 }

@@ -12,9 +12,7 @@ describe("getMappingDetailTool", () => {
       })
     };
     const mockHttp = {
-      get: vi
-        .fn()
-        .mockResolvedValue({ totalSize: 1, done: true, records: [fixture] })
+      get: vi.fn().mockResolvedValue({ totalSize: 1, done: true, records: [fixture] })
     };
 
     const result = await getMappingDetailTool(
@@ -24,9 +22,7 @@ describe("getMappingDetailTool", () => {
     );
 
     expect(result.Name).toBe("Promissory Note Mapping");
-    expect(
-      (result.webm__Field_Mappings__r as any).records
-    ).toHaveLength(3);
+    expect((result.webm__Field_Mappings__r as any).records).toHaveLength(3);
   });
 
   it("throws when mapping not found", async () => {
@@ -38,9 +34,7 @@ describe("getMappingDetailTool", () => {
       })
     };
     const mockHttp = {
-      get: vi
-        .fn()
-        .mockResolvedValue({ totalSize: 0, done: true, records: [] })
+      get: vi.fn().mockResolvedValue({ totalSize: 0, done: true, records: [] })
     };
 
     await expect(

@@ -20,9 +20,7 @@ describe("previewMergeSyntax", () => {
     expect(result).toHaveLength(3);
     expect(result[0].original).toBe("<<April 9, 2026>>");
     expect(result[0].replacement).toBe('{$ClosingDate|date:"m/d/Y"}');
-    expect(result[1].replacement).toBe(
-      '{$LoanAmount|number_format:2:".":","}'
-    );
+    expect(result[1].replacement).toBe('{$LoanAmount|number_format:2:".":","}');
     expect(result[2].replacement).toBe("{$BorrowerFullName}");
   });
 });

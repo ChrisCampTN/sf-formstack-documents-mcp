@@ -21,9 +21,9 @@ describe("suggestFieldMappings", () => {
       []
     );
 
-    expect(
-      result.find((r) => r.mergeField === "BorrowerFullName")?.suggestedSfField
-    ).toBe("BorrowerFullName__c");
+    expect(result.find((r) => r.mergeField === "BorrowerFullName")?.suggestedSfField).toBe(
+      "BorrowerFullName__c"
+    );
   });
 
   it("uses existing mapping patterns to improve suggestions", () => {
@@ -34,11 +34,7 @@ describe("suggestFieldMappings", () => {
       }
     ];
 
-    const result = suggestFieldMappings(
-      ["LoanAmount"],
-      sfFields,
-      existingMappings
-    );
+    const result = suggestFieldMappings(["LoanAmount"], sfFields, existingMappings);
 
     expect(result[0].suggestedSfField).toBe("Amount");
     expect(result[0].confidence).toBe("exact_match");

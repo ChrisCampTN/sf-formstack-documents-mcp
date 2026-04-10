@@ -10,11 +10,7 @@ describe("getRouteFieldsTool", () => {
     };
     const mockHttp = { get: vi.fn().mockResolvedValue(fixture) };
 
-    const result = await getRouteFieldsTool(
-      { route_id: 789 },
-      mockFsAuth as any,
-      mockHttp as any
-    );
+    const result = await getRouteFieldsTool({ route_id: 789 }, mockFsAuth as any, mockHttp as any);
 
     expect(result).toHaveLength(5);
     expect(result[3].name).toBe("StateCode");

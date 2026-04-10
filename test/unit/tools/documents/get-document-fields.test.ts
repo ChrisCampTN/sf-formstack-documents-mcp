@@ -36,11 +36,7 @@ describe("getDocumentFieldsTool", () => {
     };
 
     await expect(
-      getDocumentFieldsTool(
-        { document_id: 999 },
-        mockFsAuth as any,
-        mockHttp as any
-      )
+      getDocumentFieldsTool({ document_id: 999 }, mockFsAuth as any, mockHttp as any)
     ).rejects.toThrow("Not found");
   });
 });

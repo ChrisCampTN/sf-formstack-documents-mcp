@@ -7,9 +7,7 @@ export const compareRouteFieldsInputSchema = z.object({
   route_id: z.number().describe("Formstack route ID")
 });
 
-export type CompareRouteFieldsInput = z.infer<
-  typeof compareRouteFieldsInputSchema
->;
+export type CompareRouteFieldsInput = z.infer<typeof compareRouteFieldsInputSchema>;
 
 export interface RouteFieldComparison {
   shared: string[];
@@ -34,21 +32,21 @@ export async function compareRouteFieldsTool(
     document_name: string;
   }>;
 
-  const templateFields = new Map<string, Set<string>>();
-  for (const rule of rules) {
-    const fields = await http.get<FormstackDocumentField[]>(
-      `${fsAuth.baseUrl}/documents/${rule.document_id}/fields`,
-      headers
-    );
-    templateFields.set(rule.document_name, new Set(fields.map((f) => f.name)));
-  }
+  const fieldEntries = await Promise.all(
+    rules.map(async (rule) => {
+      const fields = await http.get<FormstackDocumentField[]>(
+        `${fsAuth.baseUrl}/documents/${rule.document_id}/fields`,
+        headers
+      );
+      return [rule.document_name, new Set(fields.map((f) => f.name))] as const;
+    })
+  );
+  const templateFields = new Map(fieldEntries);
 
   const allFieldSets = [...templateFields.values()];
   const allFieldNames = new Set(allFieldSets.flatMap((s) => [...s]));
 
-  const shared = [...allFieldNames].filter((field) =>
-    allFieldSets.every((s) => s.has(field))
-  );
+  const shared = [...allFieldNames].filter((field) => allFieldSets.every((s) => s.has(field)));
 
   const templateSpecific: Record<string, string[]> = {};
   for (const [name, fields] of templateFields) {

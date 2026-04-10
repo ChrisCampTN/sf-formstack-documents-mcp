@@ -9,9 +9,7 @@ export class FormstackAuthManager {
   }
 
   getAuthHeader(): string {
-    const credentials = Buffer.from(
-      `${this.apiKey}:${this.apiSecret}`
-    ).toString("base64");
+    const credentials = Buffer.from(`${this.apiKey}:${this.apiSecret}`).toString("base64");
     return `Basic ${credentials}`;
   }
 
