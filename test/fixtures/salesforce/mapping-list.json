@@ -1,0 +1,26 @@
+{
+  "totalSize": 2,
+  "done": true,
+  "records": [
+    {
+      "attributes": { "type": "webm__Webmerge_Mapping__c" },
+      "Id": "a0P000001",
+      "Name": "Promissory Note Mapping",
+      "webm__Salesforce_Object_Name__c": "Opportunity",
+      "webm__Webmerge_Document_Name__c": "Promissory Note",
+      "webm__Active__c": true,
+      "webm__Webmerge_Document_Type__c": "docx",
+      "FieldMappingCount": 6
+    },
+    {
+      "attributes": { "type": "webm__Webmerge_Mapping__c" },
+      "Id": "a0P000002",
+      "Name": "Closing Documents - Full Package",
+      "webm__Salesforce_Object_Name__c": "Opportunity",
+      "webm__Webmerge_Document_Name__c": "Closing Documents",
+      "webm__Active__c": true,
+      "webm__Webmerge_Document_Type__c": "route",
+      "FieldMappingCount": 15
+    }
+  ]
+}

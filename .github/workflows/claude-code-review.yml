@@ -2,27 +2,28 @@ name: Claude Code Review
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
-
-permissions:
-  contents: read
-  pull-requests: read
-  issues: read
-  id-token: write
+    types: [opened, synchronize, ready_for_review, reopened]
 
 jobs:
-  review:
+  claude-review:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: anthropics/claude-code-action@v1
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
-          use_oauth: true
-          allowed_tools: "Read,Glob,Grep,WebFetch,WebSearch"
-          custom_instructions: |
-            Review this PR for:
-            - Correctness of MCP tool implementations
-            - Proper error handling via safeTool pattern
-            - Input validation via Zod schemas
-            - Consistent auth handling for both Formstack and SF APIs
-            - DOCX processing edge cases
+          fetch-depth: 1
+
+      - name: Run Claude Code Review
+        id: claude-review
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+          plugins: 'code-review@claude-code-plugins'
+          prompt: '/code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'

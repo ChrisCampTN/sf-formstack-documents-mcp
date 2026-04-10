@@ -1,0 +1,34 @@
+{
+  "Id": "a0P000001",
+  "Name": "Promissory Note Mapping",
+  "webm__Salesforce_Object_Name__c": "Opportunity",
+  "webm__Webmerge_Document_Id__c": "123456",
+  "webm__Webmerge_Document_Key__c": "abc123",
+  "webm__Webmerge_Document_Name__c": "Promissory Note",
+  "webm__Webmerge_Document_Type__c": "docx",
+  "webm__Active__c": true,
+  "webm__Field_Mappings__r": {
+    "totalSize": 3,
+    "done": true,
+    "records": [
+      {
+        "Id": "a0Q000001",
+        "webm__Salesforce_Field_Name__c": "BorrowerFullName__c",
+        "webm__Webmerge_Field_Name__c": "BorrowerFullName",
+        "webm__isChildRelationship__c": false
+      },
+      {
+        "Id": "a0Q000002",
+        "webm__Salesforce_Field_Name__c": "Amount",
+        "webm__Webmerge_Field_Name__c": "LoanAmount",
+        "webm__isChildRelationship__c": false
+      },
+      {
+        "Id": "a0Q000003",
+        "webm__Salesforce_Field_Name__c": "CloseDate",
+        "webm__Webmerge_Field_Name__c": "ClosingDate",
+        "webm__isChildRelationship__c": false
+      }
+    ]
+  }
+}
