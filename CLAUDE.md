@@ -2,11 +2,11 @@
 
 ## Project
 
-`@chriscamp/sf-formstack-documents-mcp` — A Node.js MCP server bridging Formstack Documents and Salesforce. Automates template onboarding, merge field configuration, data route management, and SF field mapping through 25 tools spanning both APIs.
+`@chriscamp/sf-formstack-documents-mcp` — A Node.js MCP server bridging Formstack Documents and Salesforce. Automates template onboarding, merge field configuration, data route management, and SF field mapping. Phase 1 ships 17 read-only tools; 25 total planned across 4 phases.
 
 ## Design Spec & Implementation Plan
 
-Design spec and implementation plan are maintained separately from this repo. See the project's internal documentation for architecture decisions, tool inventory, workflows, and phased delivery plan.
+Located in `docs/design/` (gitignored). Contains architecture decisions, tool inventory, workflows, phased delivery plan, Formstack API reference, and Salesforce webm__ object model.
 
 ## Architecture
 
@@ -43,6 +43,7 @@ Every SF tool takes `target_org` as a required parameter. Org access controlled 
 
 ## DOCX Processing
 
+- **XML escaping:** `<<placeholder>>` markers are stored as `&lt;&lt;placeholder&gt;&gt;` in DOCX XML. Parser must unescape `<w:t>` content; replacer must search for XML-escaped strings. Tests must XML-escape text in `<w:t>` tags.
 - Source templates use `<<example output>>` placeholder convention (not merge variable names)
 - Parser extracts from all document parts: body, headers, footers, text boxes, table cells
 - Context-aware: captures surrounding text, section headings, and table context for each placeholder
@@ -61,12 +62,29 @@ Every SF tool takes `target_org` as a required parameter. Org access controlled 
 ## Key Commands
 
 ```bash
-npm run build          # TypeScript compilation
+npm run build          # TypeScript compilation + copies formstack-formats.json to dist/data/
 npm run test           # Run all unit tests
 npm run test:watch     # Watch mode
 npm run dev            # Watch mode TypeScript compilation
 npm run lint           # Type check without emit
+npm run format         # Format code with Prettier
+npm run format:check   # Check formatting without writing
 ```
+
+## Security Patterns
+
+- Use `execFileSync` (not `execSync`) for SF CLI calls — prevents shell injection via `target_org`
+- Validate SF record IDs with `z.string().regex(/^[a-zA-Z0-9]{15,18}$/)` before SOQL interpolation
+- Validate SF object names with `z.string().regex(/^[A-Za-z]\w{0,39}$/)` before URL interpolation
+- DOCX file paths must validate `.docx` extension; `generate_production_docx` must enforce `source_path !== output_path`
+- HTTP client uses 30s `AbortController` timeout per request — never `fetch()` without a signal
+- SF token cache has 2h TTL; `safeTool()` retries once on 401 after busting cache via `sfAuth.clearOrg()`
+
+## Quality Gates
+
+- **Pre-commit hook** (husky): runs lint-staged (Prettier) + `npm run lint` + `npm test`
+- **CI:** GitHub Actions runs Claude Code review on every PR
+- **Review agents:** `.claude/agents/code-reviewer.md` and `security-reviewer.md` — run before PRs
 
 ## Build Rules
 
