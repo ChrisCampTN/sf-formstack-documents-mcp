@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { FormstackAuthManager } from "../../../src/auth/formstack-auth-manager.js";
 
 describe("FormstackAuthManager", () => {
@@ -6,6 +6,10 @@ describe("FormstackAuthManager", () => {
 
   beforeEach(() => {
     process.env = { ...originalEnv };
+  });
+
+  afterEach(() => {
+    process.env = originalEnv;
   });
 
   it("returns base URL", () => {

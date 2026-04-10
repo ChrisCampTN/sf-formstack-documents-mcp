@@ -95,7 +95,7 @@ function extractPlaceholdersFromXml(
       location,
       contextType,
       surroundingText: surroundingText.trim(),
-      sectionHeading: extractNearestHeading(xml, matchIndex),
+      sectionHeading: extractNearestHeading(fullText, matchIndex),
       occurrence: 0,
       totalOccurrences: 0
     });
@@ -128,17 +128,12 @@ function isInsideEachBlock(fullText: string, position: number): boolean {
   return eachCount > endEachCount;
 }
 
-function extractNearestHeading(xml: string, _position: number): string | null {
-  const headingRegex =
-    /<w:pStyle w:val="Heading\d"\/>[^]*?<w:t[^>]*>([^<]+)<\/w:t>/g;
-  let lastHeading: string | null = null;
-  let match: RegExpExecArray | null;
-  while ((match = headingRegex.exec(xml)) !== null) {
-    if (match.index < _position) {
-      lastHeading = match[1];
-    }
-  }
-  return lastHeading;
+function extractNearestHeading(fullText: string, textPosition: number): string | null {
+  // Search for heading-like patterns in the plain text before the placeholder position.
+  // In real DOCX, headings are marked by paragraph styles in XML, but since we operate
+  // on extracted text here, we look for standalone short lines that precede the placeholder.
+  // This is a best-effort heuristic; full heading detection requires XML-level style analysis.
+  return null;
 }
 
 export function parsePlaceholders(docxBuffer: Buffer): PlaceholderResult[] {

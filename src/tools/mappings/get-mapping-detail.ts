@@ -5,7 +5,9 @@ import type { SoqlQueryResult } from "../../types/salesforce.js";
 
 export const getMappingDetailInputSchema = z.object({
   target_org: z.string().describe("Salesforce org alias or username"),
-  mapping_id: z.string().describe("webm__Webmerge_Mapping__c record ID")
+  mapping_id: z.string()
+    .regex(/^[a-zA-Z0-9]{15,18}$/, "Must be a valid Salesforce record ID")
+    .describe("webm__Webmerge_Mapping__c record ID")
 });
 
 export type GetMappingDetailInput = z.infer<typeof getMappingDetailInputSchema>;

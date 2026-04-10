@@ -28,4 +28,27 @@ describe("getMappingDetailTool", () => {
       (result.webm__Field_Mappings__r as any).records
     ).toHaveLength(3);
   });
+
+  it("throws when mapping not found", async () => {
+    const mockSfAuth = {
+      getOrgCredentials: vi.fn().mockResolvedValue({
+        accessToken: "token",
+        instanceUrl: "https://myorg.my.salesforce.com",
+        username: "admin@myorg.com"
+      })
+    };
+    const mockHttp = {
+      get: vi
+        .fn()
+        .mockResolvedValue({ totalSize: 0, done: true, records: [] })
+    };
+
+    await expect(
+      getMappingDetailTool(
+        { target_org: "TestOrg", mapping_id: "a0P000000000000AAA" },
+        mockSfAuth as any,
+        mockHttp as any
+      )
+    ).rejects.toThrow("Mapping not found");
+  });
 });

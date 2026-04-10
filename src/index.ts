@@ -92,6 +92,19 @@ function safeTool(fn: (params: any) => Promise<unknown> | unknown) {
       if (params.target_org) validateOrg(params.target_org);
       return toolResult(await fn(params));
     } catch (e) {
+      // On SF 401, bust token cache and retry once
+      if (
+        params.target_org &&
+        e instanceof Error &&
+        (e.message.includes("INVALID_SESSION_ID") || e.message.includes("Session expired"))
+      ) {
+        sfAuth.clearOrg(params.target_org);
+        try {
+          return toolResult(await fn(params));
+        } catch (retryError) {
+          return toolError(retryError);
+        }
+      }
       return toolError(e);
     }
   };

@@ -1,4 +1,4 @@
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 
 export interface OrgCredentials {
   accessToken: string;
@@ -13,10 +13,11 @@ export class SfAuthManager {
     const cached = this.orgCache.get(targetOrg);
     if (cached) return cached;
 
-    const output = execSync(`sf org display --target-org ${targetOrg} --json`, {
-      encoding: "utf-8",
-      timeout: 30000
-    });
+    const output = execFileSync(
+      "sf",
+      ["org", "display", "--target-org", targetOrg, "--json"],
+      { encoding: "utf-8", timeout: 30000 }
+    );
 
     const parsed = JSON.parse(output);
     const result = parsed.result;

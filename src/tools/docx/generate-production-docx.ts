@@ -68,9 +68,10 @@ export function generateProductionDocx(
 
     for (const [original, replacement] of replacementMap) {
       if (xml.includes(original)) {
+        const count = xml.split(original).length - 1;
         xml = xml.replaceAll(original, replacement);
         modified = true;
-        totalReplacements++;
+        totalReplacements += count;
       }
     }
 
