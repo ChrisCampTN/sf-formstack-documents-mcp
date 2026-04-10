@@ -1,0 +1,108 @@
+{
+  "name": "Opportunity",
+  "label": "Deal",
+  "fields": [
+    {
+      "name": "Id",
+      "label": "Record ID",
+      "type": "id",
+      "length": 18,
+      "nillable": false,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": false
+    },
+    {
+      "name": "Name",
+      "label": "Deal Name",
+      "type": "string",
+      "length": 120,
+      "nillable": false,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": false
+    },
+    {
+      "name": "Amount",
+      "label": "Amount",
+      "type": "currency",
+      "length": 0,
+      "nillable": true,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": false
+    },
+    {
+      "name": "CloseDate",
+      "label": "Close Date",
+      "type": "date",
+      "length": 0,
+      "nillable": false,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": false
+    },
+    {
+      "name": "StageName",
+      "label": "Stage",
+      "type": "picklist",
+      "length": 40,
+      "nillable": false,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": false
+    },
+    {
+      "name": "BorrowerFullName__c",
+      "label": "Borrower Full Name",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": true
+    },
+    {
+      "name": "InterestRate__c",
+      "label": "Interest Rate",
+      "type": "percent",
+      "length": 0,
+      "nillable": true,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": true
+    },
+    {
+      "name": "PropertyAddress__c",
+      "label": "Property Address",
+      "type": "string",
+      "length": 255,
+      "nillable": true,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": true
+    },
+    {
+      "name": "StateCode__c",
+      "label": "State Code",
+      "type": "string",
+      "length": 2,
+      "nillable": true,
+      "referenceTo": [],
+      "relationshipName": null,
+      "custom": true
+    }
+  ],
+  "childRelationships": [
+    {
+      "childSObject": "Draw_Request__c",
+      "field": "Opportunity__c",
+      "relationshipName": "Draw_Requests__r"
+    },
+    {
+      "childSObject": "webm__Webmerge_Document__c",
+      "field": "webm__Opportunity__c",
+      "relationshipName": "Webmerge_Documents__r"
+    }
+  ]
+}

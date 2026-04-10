@@ -1,0 +1,121 @@
+{
+  "source": "Formstack Documents formatting documentation + verified PHP functions",
+  "categories": [
+    {
+      "name": "Dates",
+      "formats": [
+        {
+          "syntax": "date:\"m/d/Y\"",
+          "description": "Short date",
+          "example_input": "2026-04-09",
+          "example_output": "4/9/2026"
+        },
+        {
+          "syntax": "date:\"m/d/y\"",
+          "description": "Short date 2-digit year",
+          "example_input": "2026-04-09",
+          "example_output": "4/9/26"
+        },
+        {
+          "syntax": "date:\"F j, Y\"",
+          "description": "Full month name",
+          "example_input": "2026-04-09",
+          "example_output": "April 9, 2026"
+        },
+        {
+          "syntax": "date:\"M j, Y\"",
+          "description": "Abbreviated month",
+          "example_input": "2026-04-09",
+          "example_output": "Apr 9, 2026"
+        },
+        {
+          "syntax": "date:\"n/j/Y\"",
+          "description": "No leading zeros",
+          "example_input": "2026-04-09",
+          "example_output": "4/9/2026"
+        },
+        {
+          "syntax": "date:\"Y-m-d\"",
+          "description": "ISO format",
+          "example_input": "2026-04-09",
+          "example_output": "2026-04-09"
+        }
+      ]
+    },
+    {
+      "name": "Currency",
+      "formats": [
+        {
+          "syntax": "number_format:2:\".\":\",\"",
+          "description": "Standard currency (no symbol)",
+          "example_input": "150000",
+          "example_output": "150,000.00"
+        },
+        {
+          "syntax": "number_format:0:\".\":\",\"",
+          "description": "Whole dollar",
+          "example_input": "150000",
+          "example_output": "150,000"
+        },
+        {
+          "syntax": "number_format:2",
+          "description": "Decimal only",
+          "example_input": "150000",
+          "example_output": "150000.00"
+        }
+      ]
+    },
+    {
+      "name": "Numbers",
+      "formats": [
+        {
+          "syntax": "number_format:2",
+          "description": "Two decimal places",
+          "example_input": "6.5",
+          "example_output": "6.50"
+        },
+        {
+          "syntax": "number_format:3",
+          "description": "Three decimal places",
+          "example_input": "6.5",
+          "example_output": "6.500"
+        },
+        {
+          "syntax": "number_format:0",
+          "description": "Whole number",
+          "example_input": "6.5",
+          "example_output": "7"
+        }
+      ]
+    },
+    {
+      "name": "Text Transforms",
+      "formats": [
+        {
+          "syntax": "strtoupper",
+          "description": "All uppercase",
+          "example_input": "john smith",
+          "example_output": "JOHN SMITH"
+        },
+        {
+          "syntax": "strtolower",
+          "description": "All lowercase",
+          "example_input": "John Smith",
+          "example_output": "john smith"
+        },
+        {
+          "syntax": "ucfirst",
+          "description": "Capitalize first letter",
+          "example_input": "john smith",
+          "example_output": "John smith"
+        },
+        {
+          "syntax": "ucwords",
+          "description": "Title case",
+          "example_input": "john smith",
+          "example_output": "John Smith"
+        }
+      ]
+    }
+  ]
+}

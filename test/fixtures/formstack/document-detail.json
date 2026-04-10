@@ -1,0 +1,13 @@
+{
+  "id": 123456,
+  "key": "abc123",
+  "name": "Promissory Note",
+  "type": "docx",
+  "output": "pdf",
+  "size_width": "8.5",
+  "size_height": "11",
+  "active": true,
+  "url": "https://www.webmerge.me/merge/123456/abc123",
+  "notification_emails": "",
+  "folder_id": 0
+}

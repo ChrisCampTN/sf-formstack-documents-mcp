@@ -1,0 +1,24 @@
+{
+  "id": 789,
+  "key": "route789",
+  "name": "Closing Documents",
+  "url": "https://www.webmerge.me/route/789/route789",
+  "rules": [
+    {
+      "id": 101,
+      "document_id": 123456,
+      "document_name": "Mortgage - GA Specific",
+      "conditions": [
+        { "field": "StateCode", "operator": "equals", "value": "GA" }
+      ]
+    },
+    {
+      "id": 102,
+      "document_id": 123457,
+      "document_name": "Mortgage - AL Specific",
+      "conditions": [
+        { "field": "StateCode", "operator": "equals", "value": "AL" }
+      ]
+    }
+  ]
+}

@@ -76,7 +76,7 @@ Restrict which Salesforce orgs the server can access:
 --orgs WPL-Prod,WPL-DevOps
 ```
 
-## Tools (25 total)
+## Tools (17 available)
 
 ### Discovery (read-only)
 
@@ -110,33 +110,20 @@ Restrict which Salesforce orgs the server can access:
 | `generate_production_docx` | Build production DOCX with Formstack merge syntax |
 | `list_formstack_formats` | Format reference (dates, currency, text) |
 
-### Write (require `confirm: true`)
+### Planned (future phases)
 
-| Tool | Description |
-|---|---|
-| `create_document` | Upload DOCX to Formstack |
-| `copy_document` | Copy existing template |
-| `update_document` | Update template settings |
-| `create_route` | Create data route with rules |
-| `update_route` | Update route rules |
-| `create_delivery` | Add delivery method |
-| `create_sf_mapping` | Create SF mapping record |
-| `create_sf_field_mappings` | Bulk-create SF field mappings |
-| `update_sf_field_mapping` | Update a field mapping |
-
-### Utility
-
-| Tool | Description |
-|---|---|
-| `trigger_test_merge` | Test merge with sample data |
+Write tools (`create_document`, `create_route`, `create_sf_mapping`, etc.) and test merge comparison are planned for Phases 2-4. See the design spec for the full roadmap.
 
 ## Development
 
 ```bash
 npm install
 npm run build          # Compile TypeScript
-npm run test           # Run tests
+npm test               # Run tests
 npm run dev            # Watch mode compilation
+npm run lint           # Type check without emit
+npm run format         # Format code with Prettier
+npm run format:check   # Check formatting without writing
 ```
 
 ## License

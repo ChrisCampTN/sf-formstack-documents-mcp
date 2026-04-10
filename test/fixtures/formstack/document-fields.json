@@ -1,0 +1,8 @@
+[
+  { "id": 1, "key": "BorrowerFullName", "name": "BorrowerFullName" },
+  { "id": 2, "key": "LoanAmount", "name": "LoanAmount" },
+  { "id": 3, "key": "ClosingDate", "name": "ClosingDate" },
+  { "id": 4, "key": "InterestRate", "name": "InterestRate" },
+  { "id": 5, "key": "MaturityDate", "name": "MaturityDate" },
+  { "id": 6, "key": "PropertyAddress", "name": "PropertyAddress" }
+]
