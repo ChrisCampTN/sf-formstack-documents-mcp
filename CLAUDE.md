@@ -88,6 +88,10 @@ npm run format:check   # Check formatting without writing
 
 ## Build Rules
 
+- Read existing code before modifying it — understand context before making changes
+- If the approach is ambiguous or involves architectural tradeoffs, ask before implementing
+- Do not refactor unrelated code, rename things for style, or add features beyond the request
+- Every changed line should be easy to justify from the request
 - Write the test first, then the implementation (TDD)
 - Each tool test must cover: request construction, response transformation, error handling
 - Do not add runtime dependencies beyond those in package.json without discussion
@@ -95,6 +99,7 @@ npm run format:check   # Check formatting without writing
 - Keep tool files small and focused — one tool per file
 - Commit after each task or logical group of tools completes with passing tests
 - Do not skip tests or mark them as todo/skip
+- Before claiming work is complete: verify build passes, tests pass, and run code-reviewer agent
 
 ## Phased Delivery
 
