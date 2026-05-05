@@ -5,13 +5,22 @@ MCP server bridging Formstack Documents and Salesforce — automates template on
 ## Prerequisites
 
 - Node.js 18+
+- [Git](https://git-scm.com/downloads)
 - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) with an authenticated org (`sf org login web`)
 - Formstack Documents account with API key and secret
+
+## Install
+
+```bash
+npm install -g github:ChrisCampTN/sf-formstack-documents-mcp
+```
+
+To update later, re-run the same command.
 
 ## Quick Start
 
 ```bash
-npx -y @chriscamp/sf-formstack-documents-mcp@latest --orgs ALLOW_ALL_ORGS
+sf-formstack-documents-mcp --orgs ALLOW_ALL_ORGS
 ```
 
 ## Configuration
@@ -24,13 +33,8 @@ Add to your Claude Code MCP settings:
 {
   "mcpServers": {
     "sf-formstack-documents": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@chriscamp/sf-formstack-documents-mcp@latest",
-        "--orgs",
-        "ALLOW_ALL_ORGS"
-      ],
+      "command": "sf-formstack-documents-mcp",
+      "args": ["--orgs", "ALLOW_ALL_ORGS"],
       "env": {
         "FORMSTACK_DOCS_API_KEY": "your-api-key",
         "FORMSTACK_DOCS_API_SECRET": "your-api-secret"
@@ -48,13 +52,8 @@ Add to `claude_desktop_config.json`:
 {
   "mcpServers": {
     "sf-formstack-documents": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@chriscamp/sf-formstack-documents-mcp@latest",
-        "--orgs",
-        "ALLOW_ALL_ORGS"
-      ],
+      "command": "sf-formstack-documents-mcp",
+      "args": ["--orgs", "ALLOW_ALL_ORGS"],
       "env": {
         "FORMSTACK_DOCS_API_KEY": "your-api-key",
         "FORMSTACK_DOCS_API_SECRET": "your-api-secret"

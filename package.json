@@ -4,7 +4,7 @@
   "description": "MCP server bridging Formstack Documents and Salesforce for automated template onboarding, merge field configuration, and field mapping",
   "type": "module",
   "bin": {
-    "sf-formstack-documents-mcp": "./dist/index.js"
+    "sf-formstack-documents-mcp": "dist/index.js"
   },
   "files": [
     "dist",
@@ -18,7 +18,7 @@
     "lint": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
-    "prepare": "husky",
+    "prepare": "husky && npm run build",
     "prepublishOnly": "npm run build"
   },
   "lint-staged": {
@@ -41,7 +41,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ChrisCampTN/sf-formstack-documents-mcp.git"
+    "url": "git+https://github.com/ChrisCampTN/sf-formstack-documents-mcp.git"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
